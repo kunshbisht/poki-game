@@ -1,5 +1,6 @@
 import { win } from "./main";
 import type { Platform } from "./Platform";
+import type { Spike } from "./Spike";
 
 export class Player {
   position = { x: 0, y: 0 };
@@ -22,7 +23,7 @@ export class Player {
   get right() { return this.position.x + this.width; }
   set right(v: number) { this.position.x = v - this.width; }
 
-  update(platforms: Platform[]) {
+  update({ platforms, spikes }: { platforms: Platform[], spikes: Spike[] }) {
     this.velocity.y += 1; // gravity
     this.position.x += this.velocity.x;
     this.position.y += this.velocity.y;
@@ -56,6 +57,22 @@ export class Player {
           this.position.y = Math.abs(dyTop) < Math.abs(dyBottom) ? p.top - this.height : p.bottom;
           this.velocity.y = 0;
           this.onGround = this.position.y === p.top - this.height;
+        }
+      }
+    }
+
+    if (spikes) {
+      for (const s of spikes) {
+        const collide =
+          this.position.x < s.right &&
+          this.position.x + this.width > s.left &&
+          this.position.y < s.bottom &&
+          this.position.y + this.height > s.top;
+
+        if (collide) {
+          console.log("Hit spike!");
+          this.position = { x: 0, y: 0 }; // respawn
+          this.velocity = { x: 0, y: 0 };
         }
       }
     }

@@ -1,6 +1,7 @@
 import { listenEvents } from "./eventListeners";
 import { Platform } from "./Platform";
 import { Player } from "./Player";
+import { Spike } from "./Spike";
 
 export const canvas = document.getElementById("canvas") as HTMLCanvasElement;
 if (!canvas) throw new Error("Canvas not found!");
@@ -22,11 +23,17 @@ export const keys = { left: false, right: false };
 let isWin = false;
 export const win = () => { isWin = true; };
 
-const platforms = [
-  new Platform(-100, 200, 100, 400),
-  new Platform(0, 500, 1200, 100),
-  new Platform(1200, 200, 100, 400),
-]
+const objects = {
+  platforms: [
+    new Platform(-100, 200, 100, 400),
+    new Platform(0, 500, 1200, 100),
+    new Platform(1200, 200, 100, 400),
+  ],
+  spikes: [
+    new Spike(450, 500),
+    new Spike(500, 500),
+  ]
+}
 
 export const camera = {
   position: {
@@ -52,11 +59,12 @@ function animate() {
 
   // Update player
   player.velocity.x = (Number(keys.right) - Number(keys.left)) * 10;
-  player.update(platforms);
+  player.update(objects);
   player.draw(ctx);
 
   // Draw platforms
-  platforms.forEach(p => {p.draw(ctx)});
+  objects.platforms.forEach(p => { p.draw(ctx) });
+  objects.spikes.forEach(s => { s.draw(ctx) });
 
   ctx.fillStyle = '#0f08';
   ctx.fillRect(goal.x, goal.y, 120, 120)
