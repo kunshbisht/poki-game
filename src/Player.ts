@@ -1,0 +1,61 @@
+import type { Platform } from "./Platform";
+
+export class Player {
+  position = { x: 100, y: 100 };
+  velocity = { x: 0, y: 0 };
+  width = 100;
+  height = 100;
+  onGround = false;
+
+  get bottom() { return this.position.y + this.height; }
+  set bottom(v: number) { this.position.y = v - this.height; }
+
+  update(platforms: Platform[]) {
+    this.velocity.y += 1; // gravity
+    this.position.x += this.velocity.x;
+    this.position.y += this.velocity.y;
+
+    this.onGround = false;
+
+    for (const p of platforms) {
+      const nextX = this.position.x + this.velocity.x;
+      const nextY = this.position.y + this.velocity.y;
+
+      // AABB check for next frame
+      if (
+        nextX < p.right &&
+        nextX + this.width > p.left &&
+        nextY < p.bottom &&
+        nextY + this.height > p.top
+      ) {
+        const dxLeft = p.right - this.position.x;
+        const dxRight = p.left - (this.position.x + this.width);
+        const dyTop = p.top - (this.position.y + this.height);
+        const dyBottom = p.bottom - this.position.y;
+
+        // Find smallest penetration
+        const absX = Math.min(Math.abs(dxLeft), Math.abs(dxRight));
+        const absY = Math.min(Math.abs(dyTop), Math.abs(dyBottom));
+
+        if (absX < absY) {
+          this.position.x = Math.abs(dxLeft) < Math.abs(dxRight) ? p.right : p.left - this.width;
+          this.velocity.x = 0;
+        } else {
+          this.position.y = Math.abs(dyTop) < Math.abs(dyBottom) ? p.top - this.height : p.bottom;
+          this.velocity.y = 0;
+          this.onGround = this.position.y === p.top - this.height;
+        }
+      }
+    }
+
+    // ground check
+    if (this.bottom >= innerHeight + 200) {
+      this.position = { x: 100, y: 100 }
+    }
+  }
+
+  draw(ctx: CanvasRenderingContext2D) {
+    ctx.fillStyle = "red";
+    ctx.fillRect(this.position.x, this.position.y, this.width, this.height);
+  }
+}
