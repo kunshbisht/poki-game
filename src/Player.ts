@@ -1,4 +1,4 @@
-import { win } from "./main";
+import { reset, win } from "./main";
 import type { Platform } from "./Platform";
 import type { Spike } from "./Spike";
 
@@ -71,8 +71,7 @@ export class Player {
 
         if (collide) {
           console.log("Hit spike!");
-          this.position = { x: 0, y: 0 }; // respawn
-          this.velocity = { x: 0, y: 0 };
+          reset();
         }
       }
     }

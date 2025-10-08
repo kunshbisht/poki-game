@@ -1,4 +1,5 @@
 import { listenEvents } from "./eventListeners";
+import { Pigeon } from "./Pigeon";
 import { Platform } from "./Platform";
 import { Player } from "./Player";
 import { Spike } from "./Spike";
@@ -14,7 +15,7 @@ export const ctx = canvas.getContext("2d")!;
 
 const goal = {
   x: 1080,
-  y: 380
+  y: 80
 }
 
 export const player = new Player(goal);
@@ -25,13 +26,13 @@ export const win = () => { isWin = true; };
 
 const objects = {
   platforms: [
-    new Platform(-100, 200, 100, 400),
-    new Platform(0, 500, 1200, 100),
-    new Platform(1200, 200, 100, 400),
+    new Platform(-200, -300, 100, 600),
+    new Platform(-100, 200, 1300, 100),
+    new Platform(1200, -300, 100, 600),
   ],
   spikes: [
-    new Spike(450, 500),
-    new Spike(500, 500),
+    new Spike(450, 200),
+    new Spike(500, 200),
   ]
 }
 
@@ -41,6 +42,14 @@ export const camera = {
     y: 0
   }
 }
+
+export function reset() {
+  player.position = { x: 0, y: 0 };
+  player.velocity = { x: 0, y: 0 };
+  pigeon.position = { x: 0, y: -200 };
+}
+
+const pigeon = new Pigeon(goal);
 
 function animate() {
   requestAnimationFrame(animate);
@@ -52,7 +61,7 @@ function animate() {
 
   // Update camera to follow player
   camera.position.x = -player.position.x + w / 2 - player.width / 2;
-  camera.position.y = -player.position.y + h / 2 - player.height / 2;
+  camera.position.y = -player.position.y + h / 2 - player.height / 2 + 100;
 
   // Apply camera transform
   ctx.setTransform(1, 0, 0, 1, camera.position.x, camera.position.y);
@@ -65,6 +74,8 @@ function animate() {
   // Draw platforms
   objects.platforms.forEach(p => { p.draw(ctx) });
   objects.spikes.forEach(s => { s.draw(ctx) });
+
+  pigeon.draw();
 
   ctx.fillStyle = '#0f08';
   ctx.fillRect(goal.x, goal.y, 120, 120)
