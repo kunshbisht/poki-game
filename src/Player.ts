@@ -1,14 +1,26 @@
+import { win } from "./main";
 import type { Platform } from "./Platform";
 
 export class Player {
-  position = { x: 100, y: 100 };
+  position = { x: 0, y: 0 };
   velocity = { x: 0, y: 0 };
   width = 100;
   height = 100;
   onGround = false;
+  goal: {
+    x: number;
+    y: number;
+  }
+
+  constructor(goal: { x: number; y: number; }) {
+    this.goal = goal;
+  }
 
   get bottom() { return this.position.y + this.height; }
   set bottom(v: number) { this.position.y = v - this.height; }
+
+  get right() { return this.position.x + this.width; }
+  set right(v: number) { this.position.x = v - this.width; }
 
   update(platforms: Platform[]) {
     this.velocity.y += 1; // gravity
@@ -52,6 +64,10 @@ export class Player {
     if (this.bottom >= innerHeight + 200) {
       this.position = { x: 100, y: 100 }
     }
+
+    if (
+      this.right >= this.goal.x
+    ) win();
   }
 
   draw(ctx: CanvasRenderingContext2D) {
