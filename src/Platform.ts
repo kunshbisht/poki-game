@@ -17,7 +17,7 @@ export class Platform {
   get right() { return this.x + this.width; }
 
   draw(ctx: CanvasRenderingContext2D) {
-    ctx.fillStyle = "gray";
+    ctx.fillStyle = "lightgray";
     ctx.fillRect(this.x, this.y, this.width, this.height);
   }
 }

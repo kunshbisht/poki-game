@@ -14,9 +14,11 @@ export class Pigeon {
   }
 
   draw() {
-    this.position.x += this.speed;
-
-    if (this.position.x >= this.goal.x) reset()
+    if (this.position.x <= this.goal.x || !this.position.x) {
+      this.position.x += this.speed;
+    } else {
+      reset();
+    }
 
     ctx.fillStyle = "blue";
     ctx.beginPath(); // start drawing

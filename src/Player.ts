@@ -69,16 +69,13 @@ export class Player {
           this.position.y < s.bottom &&
           this.position.y + this.height > s.top;
 
-        if (collide) {
-          console.log("Hit spike!");
-          reset();
-        }
+        if (collide) reset();
       }
     }
 
     // ground check
     if (this.bottom >= innerHeight + 200) {
-      this.position = { x: 100, y: 100 }
+      reset();
     }
 
     if (

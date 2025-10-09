@@ -1,4 +1,5 @@
 import { listenEvents } from "./eventListeners";
+import { levels } from "./levels";
 import { Pigeon } from "./Pigeon";
 import { Platform } from "./Platform";
 import { Player } from "./Player";
@@ -22,17 +23,14 @@ export const player = new Player(goal);
 export const keys = { left: false, right: false };
 
 let isWin = false;
-export const win = () => { isWin = true; };
+export const win = () => { isWin = true; loadLevel(++currentLevel) };
 
 const objects = {
   platforms: [
-    new Platform(-200, -300, 100, 600),
-    new Platform(-100, 200, 1300, 100),
-    new Platform(1200, -300, 100, 600),
+    new Platform(0, 0, 0, 0)
   ],
   spikes: [
-    new Spike(450, 200),
-    new Spike(500, 200),
+    new Spike(0, 0)
   ]
 }
 
@@ -43,20 +41,38 @@ export const camera = {
   }
 }
 
-export function reset() {
+export function reset() {  
   player.position = { x: 0, y: 0 };
   player.velocity = { x: 0, y: 0 };
-  pigeon.position = { x: 0, y: -200 };
+  pigeon.position = levels[currentLevel].pigeonStart || { x: 0, y: 0 };
 }
 
 const pigeon = new Pigeon(goal);
+
+let currentLevel = 0;
+
+function loadLevel(index: number) {
+  const lvl = levels[index];
+
+  objects.platforms = lvl.platforms.map(p => new Platform(p.x, p.y, p.width, p.height));
+  objects.spikes = lvl.spikes.map(s => new Spike(s.x, s.y));
+  player.position = { x: 0, y: 0 };
+  player.velocity = { x: 0, y: 0 };
+  pigeon.position = lvl.pigeonStart ? { ...lvl.pigeonStart } : { x: 0, y: -200 };
+
+  goal.x = lvl.goal.x;
+  goal.y = lvl.goal.y;
+  isWin = false;
+}
+
+loadLevel(currentLevel);
 
 function animate() {
   requestAnimationFrame(animate);
 
   // Clear the canvas
   ctx.setTransform(1, 0, 0, 1, 0, 0); // reset any previous translation
-  ctx.fillStyle = isWin ? 'green' : 'white';
+  ctx.fillStyle = isWin ? 'lightgreen' : 'white';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
   // Update camera to follow player
