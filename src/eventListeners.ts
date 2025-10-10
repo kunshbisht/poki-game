@@ -1,14 +1,32 @@
-import { player, keys } from "./main";
+import { keys } from "./main";
 
 export function listenEvents() {
-  window.addEventListener("keydown", ({ key }) => {
-    if (key === "a") keys.left = true;
-    else if (key === "d") keys.right = true;
-    else if (key === "w" && player.onGround) player.velocity.y = -20;
+  const keyMap: Record<string, keyof typeof keys> = {
+    a: "left",
+    ArrowLeft: "left",
+    d: "right",
+    ArrowRight: "right",
+    w: "up",
+    ArrowUp: "up",
+    " ": "up",
+    Spacebar: "up",
+  };
+
+  (["keydown", "keyup"] as ("keydown" | "keyup")[]).forEach(eventType => {
+    window.addEventListener(eventType, ({ key }) => {
+      const action = keyMap[key];
+      if (action) keys[action] = eventType === "keydown";
+    });
   });
 
-  window.addEventListener("keyup", ({ key }) => {
-    if (key === "a") keys.left = false;
-    else if (key === "d") keys.right = false;
+
+  const controls: (keyof typeof keys)[] = ["left", "right", "up"];
+
+  controls.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+
+    el.addEventListener("touchstart", () => keys[id] = true);
+    el.addEventListener("touchend", () => keys[id] = false);
   });
 }

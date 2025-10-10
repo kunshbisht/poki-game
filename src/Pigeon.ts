@@ -10,7 +10,7 @@ export class Pigeon {
     this.position = { x, y };
     this.goal = goal;
     this.image = new Image();
-    this.image.src = "/pigeon1.png";
+    this.image.src = "/pigeon2.png";
   }
 
   draw() {

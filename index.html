@@ -1,21 +1,61 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <style>
-      html, body {
-        margin: 0;
-      }
 
-      canvas {
-        width: 100%;
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    html,
+    body {
+      margin: 0;
+    }
+
+    canvas {
+      width: 100%;
+    }
+
+    #ui {
+      position: absolute;
+      inset: 20px;
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+    }
+
+    @media (pointer: fine) {
+      #ui {
+        display: none;
       }
-    </style>
-    <title>Peruan Simulator</title>
-  </head>
-  <body>
-    <canvas id="canvas" width="1440"></canvas>
-    <script type="module" src="/src/main.ts"></script>
-  </body>
+    }
+
+    #ui>div {
+      display: flex;
+      gap: 20px;
+    }
+
+    #ui button {
+      width: 10vw;
+      height: 10vw;
+      font-size: 5vw;
+      border-radius: 1vw;
+    }
+  </style>
+  <title>Peruan Simulator</title>
+</head>
+
+<body>
+  <canvas id="canvas" width="1440"></canvas>
+  <div id="ui">
+    <div>
+      <button id="left">&leftarrow;</button>
+      <button id="right">&rightarrow;</button>
+    </div>
+    <div>
+      <button id="down">&downarrow;</button>
+      <button id="up">&uparrow;</button>
+    </div>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+
 </html>

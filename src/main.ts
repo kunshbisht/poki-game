@@ -20,7 +20,7 @@ const goal = {
 }
 
 export const player = new Player(goal);
-export const keys = { left: false, right: false };
+export const keys = { left: false, right: false, up: false };
 
 let isWin = false;
 export const win = () => {
@@ -92,6 +92,7 @@ function animate() {
 
   // Update player
   player.velocity.x = (Number(keys.right) - Number(keys.left)) * 10;
+  player.velocity.y += keys.up && player.onGround ? -20 : 0;
   player.update(objects);
   player.draw(ctx);
 
@@ -102,7 +103,7 @@ function animate() {
   pigeon.draw();
 
   ctx.fillStyle = '#0f08';
-  ctx.fillRect(goal.x, goal.y, 120, 120)
+  ctx.fillRect(goal.x, goal.y, 100, 100)
 }
 
 animate();
