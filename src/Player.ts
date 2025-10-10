@@ -75,7 +75,7 @@ export class Player {
     }
 
     if (this.bottom >= 500) reset();
-    if (this.right >= this.goal.x) win();
+    if (this.right >= this.goal.x && this.bottom >= this.goal.y) win();
   }
 
   updateAnimation(delta: number) {
@@ -86,8 +86,8 @@ export class Player {
     if (this.velocity.x) {
       // loop walking frames
       this.frameTimer += delta;
-      if (this.frameTimer > 0.2) {
-        this.currentFrame = this.currentFrame === WALK1 ? WALK2 : WALK1;
+      if (this.frameTimer > 0.1 || this.currentFrame === IDLE) {
+        this.currentFrame = this.currentFrame === WALK2 ? WALK1 : WALK2;
         this.frameTimer = 0;
       }
     } else {
@@ -97,28 +97,26 @@ export class Player {
   }
 
   draw(ctx: CanvasRenderingContext2D) {
-  const frameWidth = 10;
-  const frameHeight = 16;
+    const frameWidth = 10;
+    const frameHeight = 16;
 
-  const scale = this.height / frameHeight;
-  const drawWidth = frameWidth * scale;
-  const drawHeight = frameHeight * scale;
+    const scale = this.height / frameHeight;
+    const drawWidth = frameWidth * scale;
+    const drawHeight = frameHeight * scale;
 
-  ctx.save();
-  ctx.translate(this.position.x + this.width / 2, this.position.y + this.height / 2);
-  this.scaleX = this.velocity.x < 0 ? -1 : this.velocity.x > 0 ? 1 : this.scaleX
-  ctx.scale(this.scaleX, 1);
+    ctx.save();
+    ctx.translate(this.position.x + this.width / 2, this.position.y + this.height / 2);
+    this.scaleX = this.velocity.x < 0 ? -1 : this.velocity.x > 0 ? 1 : this.scaleX
+    ctx.scale(this.scaleX, 1);
 
-  ctx.drawImage(
-    this.image,
-    this.currentFrame * frameWidth, 0,
-    frameWidth, frameHeight,
-    -drawWidth / 2, -drawHeight / 2,
-    drawWidth, drawHeight
-  );
+    ctx.drawImage(
+      this.image,
+      this.currentFrame * frameWidth, 0,
+      frameWidth, frameHeight,
+      -drawWidth / 2, -drawHeight / 2,
+      drawWidth, drawHeight
+    );
 
-  ctx.restore();
-}
-
-
+    ctx.restore();
+  }
 }
