@@ -1,10 +1,13 @@
 export class Spike {
   position: { x: number; y: number };
   size: number;
+  image: HTMLImageElement;
 
   constructor(x: number, y: number, size = 50) {
     this.position = { x, y };
     this.size = size;
+    this.image = new Image();
+    this.image.src = "/spike.png"; // change path as needed
   }
 
   get left() { return this.position.x; }
@@ -13,14 +16,6 @@ export class Spike {
   get bottom() { return this.position.y; }
 
   draw(ctx: CanvasRenderingContext2D) {
-    const { x, y } = this.position;
-    const s = this.size;
-    ctx.fillStyle = "red";
-    ctx.beginPath();
-    ctx.moveTo(x, y);
-    ctx.lineTo(x + s / 2, y - s);
-    ctx.lineTo(x + s, y);
-    ctx.closePath();
-    ctx.fill();
+    ctx.drawImage(this.image, this.position.x, this.position.y, 50, 50);
   }
 }

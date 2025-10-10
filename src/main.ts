@@ -23,7 +23,11 @@ export const player = new Player(goal);
 export const keys = { left: false, right: false };
 
 let isWin = false;
-export const win = () => { isWin = true; loadLevel(++currentLevel) };
+export const win = () => {
+  isWin = true;
+  if (levels.length == ++currentLevel) currentLevel = 0;
+  loadLevel(currentLevel)
+};
 
 const objects = {
   platforms: [
@@ -41,10 +45,14 @@ export const camera = {
   }
 }
 
-export function reset() {  
+export function reset() {
   player.position = { x: 0, y: 0 };
   player.velocity = { x: 0, y: 0 };
-  pigeon.position = levels[currentLevel].pigeonStart || { x: 0, y: 0 };
+  const start = levels[currentLevel].pigeonStart;
+  pigeon.position = {
+    x: start?.x ?? 0,
+    y: start?.y ?? 0
+  };
 }
 
 const pigeon = new Pigeon(goal);

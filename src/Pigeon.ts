@@ -1,16 +1,16 @@
 import { ctx, reset } from "./main";
 
 export class Pigeon {
-  position: { x: number; y: number; };
+  position: { x: number; y: number };
   speed = 5;
-  goal: {
-    x: number;
-    y: number;
-  };
+  goal: { x: number; y: number };
+  image: HTMLImageElement;
 
-  constructor(goal: { x: number; y: number; }, x = 0, y = -200) {
+  constructor(goal: { x: number; y: number }, x = 0, y = -200) {
     this.position = { x, y };
     this.goal = goal;
+    this.image = new Image();
+    this.image.src = "/pigeon1.png";
   }
 
   draw() {
@@ -20,10 +20,6 @@ export class Pigeon {
       reset();
     }
 
-    ctx.fillStyle = "blue";
-    ctx.beginPath(); // start drawing
-    ctx.arc(this.position.x, this.position.y, 50, 0, Math.PI * 2);
-    ctx.closePath();
-    ctx.fill(); // actually draw the circle
+    ctx.drawImage(this.image, this.position.x - 50, this.position.y - 50, 100, 100);
   }
 }

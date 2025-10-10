@@ -8,13 +8,13 @@ export class Player {
   width = 100;
   height = 100;
   onGround = false;
-  goal: {
-    x: number;
-    y: number;
-  }
+  goal: { x: number; y: number };
+  image: HTMLImageElement;
 
-  constructor(goal: { x: number; y: number; }) {
+  constructor(goal: { x: number; y: number }) {
     this.goal = goal;
+    this.image = new Image();
+    this.image.src = "/player.png"; // change path as needed
   }
 
   get bottom() { return this.position.y + this.height; }
@@ -34,7 +34,6 @@ export class Player {
       const nextX = this.position.x + this.velocity.x;
       const nextY = this.position.y + this.velocity.y;
 
-      // AABB check for next frame
       if (
         nextX < p.right &&
         nextX + this.width > p.left &&
@@ -46,7 +45,6 @@ export class Player {
         const dyTop = p.top - (this.position.y + this.height);
         const dyBottom = p.bottom - this.position.y;
 
-        // Find smallest penetration
         const absX = Math.min(Math.abs(dxLeft), Math.abs(dxRight));
         const absY = Math.min(Math.abs(dyTop), Math.abs(dyBottom));
 
@@ -73,18 +71,11 @@ export class Player {
       }
     }
 
-    // ground check
-    if (this.bottom >= innerHeight + 200) {
-      reset();
-    }
-
-    if (
-      this.right >= this.goal.x
-    ) win();
+    if (this.bottom >= 500) reset();
+    if (this.right >= this.goal.x) win();
   }
 
   draw(ctx: CanvasRenderingContext2D) {
-    ctx.fillStyle = "red";
-    ctx.fillRect(this.position.x, this.position.y, this.width, this.height);
+    ctx.drawImage(this.image, this.position.x, this.position.y, this.width, this.height);
   }
 }
