@@ -13,11 +13,15 @@ canvas.width = w;
 canvas.height = h;
 
 export const ctx = canvas.getContext("2d")!;
+ctx.imageSmoothingEnabled = false;
 
 const goal = {
   x: 1080,
   y: 80
 }
+
+const goalImage = new Image();
+goalImage.src = '/goal.png';
 
 export const player = new Player(goal);
 export const keys = { left: false, right: false, up: false };
@@ -75,8 +79,13 @@ function loadLevel(index: number) {
 
 loadLevel(currentLevel);
 
-function animate() {
+let lastTime = performance.now();
+
+function animate(now = performance.now()) {
   requestAnimationFrame(animate);
+
+  const delta = (now - lastTime) / 1000; // seconds since last frame
+  lastTime = now;
 
   // Clear the canvas
   ctx.setTransform(1, 0, 0, 1, 0, 0); // reset any previous translation
@@ -94,16 +103,18 @@ function animate() {
   player.velocity.x = (Number(keys.right) - Number(keys.left)) * 10;
   player.velocity.y += keys.up && player.onGround ? -20 : 0;
   player.update(objects);
+  player.updateAnimation(delta);
   player.draw(ctx);
 
   // Draw platforms
   objects.platforms.forEach(p => { p.draw(ctx) });
   objects.spikes.forEach(s => { s.draw(ctx) });
 
+  pigeon.update(delta);
   pigeon.draw();
 
   ctx.fillStyle = '#0f08';
-  ctx.fillRect(goal.x, goal.y, 100, 100)
+  ctx.drawImage(goalImage, goal.x, goal.y, 100, 100);
 }
 
 animate();

@@ -16,6 +16,6 @@ export class Spike {
   get bottom() { return this.position.y; }
 
   draw(ctx: CanvasRenderingContext2D) {
-    ctx.drawImage(this.image, this.position.x, this.position.y, 50, 50);
+    ctx.drawImage(this.image, this.position.x, this.position.y, this.size, this.size);
   }
 }

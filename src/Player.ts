@@ -5,16 +5,19 @@ import type { Spike } from "./Spike";
 export class Player {
   position = { x: 0, y: 0 };
   velocity = { x: 0, y: 0 };
-  width = 100;
+  width = 62.5;
   height = 100;
   onGround = false;
   goal: { x: number; y: number };
   image: HTMLImageElement;
+  frameTimer = 0;
+  currentFrame = 0;
+  scaleX = 1;
 
   constructor(goal: { x: number; y: number }) {
     this.goal = goal;
     this.image = new Image();
-    this.image.src = "/player.png"; // change path as needed
+    this.image.src = "/player.png";
   }
 
   get bottom() { return this.position.y + this.height; }
@@ -24,7 +27,7 @@ export class Player {
   set right(v: number) { this.position.x = v - this.width; }
 
   update({ platforms, spikes }: { platforms: Platform[], spikes: Spike[] }) {
-    this.velocity.y += 1; // gravity
+    this.velocity.y += 1;
     this.position.x += this.velocity.x;
     this.position.y += this.velocity.y;
 
@@ -75,7 +78,47 @@ export class Player {
     if (this.right >= this.goal.x) win();
   }
 
-  draw(ctx: CanvasRenderingContext2D) {
-    ctx.drawImage(this.image, this.position.x, this.position.y, this.width, this.height);
+  updateAnimation(delta: number) {
+    const IDLE = 0;
+    const WALK1 = 1;
+    const WALK2 = 2;
+
+    if (this.velocity.x) {
+      // loop walking frames
+      this.frameTimer += delta;
+      if (this.frameTimer > 0.2) {
+        this.currentFrame = this.currentFrame === WALK1 ? WALK2 : WALK1;
+        this.frameTimer = 0;
+      }
+    } else {
+      this.currentFrame = IDLE;
+      this.frameTimer = 0;
+    }
   }
+
+  draw(ctx: CanvasRenderingContext2D) {
+  const frameWidth = 10;
+  const frameHeight = 16;
+
+  const scale = this.height / frameHeight;
+  const drawWidth = frameWidth * scale;
+  const drawHeight = frameHeight * scale;
+
+  ctx.save();
+  ctx.translate(this.position.x + this.width / 2, this.position.y + this.height / 2);
+  this.scaleX = this.velocity.x < 0 ? -1 : this.velocity.x > 0 ? 1 : this.scaleX
+  ctx.scale(this.scaleX, 1);
+
+  ctx.drawImage(
+    this.image,
+    this.currentFrame * frameWidth, 0,
+    frameWidth, frameHeight,
+    -drawWidth / 2, -drawHeight / 2,
+    drawWidth, drawHeight
+  );
+
+  ctx.restore();
+}
+
+
 }

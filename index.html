@@ -27,26 +27,31 @@
         display: none;
       }
     }
-
+    
     #ui>div {
       display: flex;
       gap: 20px;
     }
-
+    
     #ui button {
       width: 10vw;
       height: 10vw;
       font-size: 5vw;
       border-radius: 1vw;
     }
-
-    * { user-select: none; }
+    
+    * {
+      user-select: none;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+    }
   </style>
   <title>Peruan Simulator</title>
 </head>
 
 <body>
-  <canvas id="canvas" width="1440"></canvas>
+  <canvas id="canvas" width="1440" height="810"></canvas>
   <div id="ui">
     <div>
       <button id="left">&leftarrow;</button>
