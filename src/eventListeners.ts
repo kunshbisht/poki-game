@@ -29,4 +29,13 @@ export function listenEvents() {
     el.addEventListener("touchstart", () => keys[id] = true);
     el.addEventListener("touchend", () => keys[id] = false);
   });
+
+  let resizeTimeout: number | undefined;
+
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimeout); // prevent multiple reloads while resizing
+    resizeTimeout = setTimeout(() => {
+      location.reload();
+    }, 300); // waits 300ms after resizing stops
+  });
 }
