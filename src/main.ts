@@ -1,12 +1,9 @@
-import { Collectable } from "./Collectable";
 import { listenEvents } from "./eventListeners";
 import type { GameObject } from "./GameObject";
 import { Goal } from "./Goal";
 import { levels } from "./levels";
 import { Pigeon } from "./Pigeon";
-import { Platform } from "./Platform";
 import { Player } from "./Player";
-import { Spike } from "./Spike";
 
 export const canvas = document.getElementById("canvas") as HTMLCanvasElement;
 if (!canvas) throw new Error("Canvas not found!");
@@ -23,7 +20,7 @@ const goal = new Goal(1100, 100);
 export const player = new Player(goal);
 export const keys = { left: false, right: false, up: false };
 
-let currentLevel = 5;
+let currentLevel = 0;
 
 let isWin = false;
 export const win = () => {
