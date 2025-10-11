@@ -33,7 +33,27 @@ export const levels: Level[] = [
 		pigeonStart: { x: 0, y: -200 },
 	},
 
-	// Level 4 – challenge
+	// Level 4 - more spikes
+	{
+		platforms: [
+			{ x: -50, y: 200, width: 1000, height: 50 }
+		],
+		spikes: [
+			{ x: 0, y: 150 },
+			{ x: 250, y: 150 },
+			{ x: 300, y: 150 },
+			{ x: 350, y: 150 },
+			{ x: 400, y: 150 },
+			{ x: 550, y: 150 },
+			{ x: 600, y: 150 },
+			{ x: 650, y: 150 },
+			{ x: 700, y: 150 },
+		],
+		goal: { x: 900, y: 100 },
+		pigeonStart: { x: 0, y: -20 },
+	},
+
+	// Level 5 – challenge
 	{
 		platforms: [
 			{ x: -50, y: 200, width: 1000, height: 50 },
@@ -43,8 +63,7 @@ export const levels: Level[] = [
 			{ x: 500, y: -250, width: 20, height: 500 },
 			{ x: 100, y: -250, width: 20, height: 200 },
 		],
-		spikes: [
-		],
+		spikes: [],
 		goal: { x: 900, y: 100 },
 		pigeonStart: { x: 0, y: -20 },
 	},

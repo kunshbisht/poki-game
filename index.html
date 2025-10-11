@@ -39,6 +39,10 @@
       font-size: 5vw;
       border-radius: 1vw;
     }
+
+    #ui #up {
+      border-radius: 50%;
+    }
     
     * {
       user-select: none;
@@ -54,12 +58,11 @@
   <canvas id="canvas" width="1440" height="810"></canvas>
   <div id="ui">
     <div>
-      <button id="left">&leftarrow;</button>
-      <button id="right">&rightarrow;</button>
+      <button id="left">&lt;</button>
+      <button id="right">&gt;</button>
     </div>
     <div>
-      <button id="down">&downarrow;</button>
-      <button id="up">&uparrow;</button>
+      <button id="up"></button>
     </div>
   </div>
   <script type="module" src="/src/main.ts"></script>

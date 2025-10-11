@@ -1,4 +1,5 @@
 import { listenEvents } from "./eventListeners";
+import { Goal } from "./Goal";
 import { levels } from "./levels";
 import { Pigeon } from "./Pigeon";
 import { Platform } from "./Platform";
@@ -15,16 +16,12 @@ canvas.height = h;
 export const ctx = canvas.getContext("2d")!;
 ctx.imageSmoothingEnabled = false;
 
-const goal = {
-  x: 1080,
-  y: 80
-}
-
-const goalImage = new Image();
-goalImage.src = '/goal.png';
+const goal = new Goal(1100, 100);
 
 export const player = new Player(goal);
 export const keys = { left: false, right: false, up: false };
+
+let currentLevel = 0;
 
 let isWin = false;
 export const win = () => {
@@ -60,8 +57,6 @@ export function reset() {
 }
 
 const pigeon = new Pigeon(goal);
-
-let currentLevel = 0;
 
 function loadLevel(index: number) {
   const lvl = levels[index];
@@ -113,8 +108,7 @@ function animate(now = performance.now()) {
   pigeon.update(delta);
   pigeon.draw();
 
-  ctx.fillStyle = '#0f08';
-  ctx.drawImage(goalImage, goal.x, goal.y, 100, 100);
+  goal.draw(ctx);
 }
 
 animate();
