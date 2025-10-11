@@ -1,6 +1,7 @@
+import { Collectable } from "./Collectable";
+import type { GameObject } from "./GameObject";
+import type { Goal } from "./Goal";
 import { reset, win } from "./main";
-import type { Platform } from "./Platform";
-import type { Spike } from "./Spike";
 
 export class Player {
   position = { x: 0, y: 0 };
@@ -8,13 +9,14 @@ export class Player {
   width = 62.5;
   height = 100;
   onGround = false;
-  goal: { x: number; y: number };
+  goal: Goal;
   image: HTMLImageElement;
   frameTimer = 0;
   currentFrame = 0;
   scaleX = 1;
+  collectablesCount = 0;
 
-  constructor(goal: { x: number; y: number }) {
+  constructor(goal: Goal) {
     this.goal = goal;
     this.image = new Image();
     this.image.src = "/player.png";
@@ -26,56 +28,27 @@ export class Player {
   get right() { return this.position.x + this.width; }
   set right(v: number) { this.position.x = v - this.width; }
 
-  update({ platforms, spikes }: { platforms: Platform[], spikes: Spike[] }) {
+  update(objects: GameObject[]) {
     this.velocity.y += 1;
     this.position.x += this.velocity.x;
     this.position.y += this.velocity.y;
-
     this.onGround = false;
 
-    for (const p of platforms) {
-      const nextX = this.position.x + this.velocity.x;
-      const nextY = this.position.y + this.velocity.y;
-
-      if (
-        nextX < p.right &&
-        nextX + this.width > p.left &&
-        nextY < p.bottom &&
-        nextY + this.height > p.top
-      ) {
-        const dxLeft = p.right - this.position.x;
-        const dxRight = p.left - (this.position.x + this.width);
-        const dyTop = p.top - (this.position.y + this.height);
-        const dyBottom = p.bottom - this.position.y;
-
-        const absX = Math.min(Math.abs(dxLeft), Math.abs(dxRight));
-        const absY = Math.min(Math.abs(dyTop), Math.abs(dyBottom));
-
-        if (absX < absY) {
-          this.position.x = Math.abs(dxLeft) < Math.abs(dxRight) ? p.right : p.left - this.width;
-          this.velocity.x = 0;
-        } else {
-          this.position.y = Math.abs(dyTop) < Math.abs(dyBottom) ? p.top - this.height : p.bottom;
-          this.velocity.y = 0;
-          this.onGround = this.position.y === p.top - this.height;
-        }
-      }
+    // Let other objects handle their own interactions
+    for (const obj of objects) {
+      obj.update?.(this, objects);
     }
 
-    if (spikes) {
-      for (const s of spikes) {
-        const collide =
-          this.position.x < s.right &&
-          this.position.x + this.width > s.left &&
-          this.position.y < s.bottom &&
-          this.position.y + this.height > s.top;
-
-        if (collide) reset();
-      }
-    }
+    if (!objects.filter(obj => obj instanceof Collectable).length) this.goal.disabled = false;
 
     if (this.bottom >= 500) reset();
-    if (this.right >= this.goal.x && this.bottom >= this.goal.y) win();
+    if (
+      this.right >= this.goal.x && 
+      this.bottom >= this.goal.y && 
+      this.position.x <= this.goal.right && 
+      this.position.y <= this.goal.bottom && 
+      !this.goal.disabled
+    ) win();
   }
 
   updateAnimation(delta: number) {

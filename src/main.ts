@@ -1,4 +1,6 @@
+import { Collectable } from "./Collectable";
 import { listenEvents } from "./eventListeners";
+import type { GameObject } from "./GameObject";
 import { Goal } from "./Goal";
 import { levels } from "./levels";
 import { Pigeon } from "./Pigeon";
@@ -21,7 +23,7 @@ const goal = new Goal(1100, 100);
 export const player = new Player(goal);
 export const keys = { left: false, right: false, up: false };
 
-let currentLevel = 0;
+let currentLevel = 5;
 
 let isWin = false;
 export const win = () => {
@@ -30,14 +32,7 @@ export const win = () => {
   loadLevel(currentLevel)
 };
 
-const objects = {
-  platforms: [
-    new Platform(0, 0, 0, 0)
-  ],
-  spikes: [
-    new Spike(0, 0)
-  ]
-}
+export const gameObjects: GameObject[] = [];
 
 export const camera = {
   position: {
@@ -47,13 +42,7 @@ export const camera = {
 }
 
 export function reset() {
-  player.position = { x: 0, y: 0 };
-  player.velocity = { x: 0, y: 0 };
-  const start = levels[currentLevel].pigeonStart;
-  pigeon.position = {
-    x: start?.x ?? 0,
-    y: start?.y ?? 0
-  };
+  loadLevel(currentLevel)
 }
 
 const pigeon = new Pigeon(goal);
@@ -61,14 +50,18 @@ const pigeon = new Pigeon(goal);
 function loadLevel(index: number) {
   const lvl = levels[index];
 
-  objects.platforms = lvl.platforms.map(p => new Platform(p.x, p.y, p.width, p.height));
-  objects.spikes = lvl.spikes.map(s => new Spike(s.x, s.y));
+  gameObjects.splice(0, gameObjects.length, ...lvl.gameObjects);
+  gameObjects.forEach(gObj => gObj.disabled = false);
+
   player.position = { x: 0, y: 0 };
   player.velocity = { x: 0, y: 0 };
+  player.collectablesCount = 0;
+
   pigeon.position = lvl.pigeonStart ? { ...lvl.pigeonStart } : { x: 0, y: -200 };
 
   goal.x = lvl.goal.x;
   goal.y = lvl.goal.y;
+  goal.disabled = true;
   isWin = false;
 }
 
@@ -97,13 +90,12 @@ function animate(now = performance.now()) {
   // Update player
   player.velocity.x = (Number(keys.right) - Number(keys.left)) * 10;
   player.velocity.y += keys.up && player.onGround ? -20 : 0;
-  player.update(objects);
+  player.update(gameObjects);
   player.updateAnimation(delta);
   player.draw(ctx);
 
   // Draw platforms
-  objects.platforms.forEach(p => { p.draw(ctx) });
-  objects.spikes.forEach(s => { s.draw(ctx) });
+  gameObjects.forEach(p => { p.draw(ctx) });
 
   pigeon.update(delta);
   pigeon.draw();

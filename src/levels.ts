@@ -1,70 +1,84 @@
-type Level = {
-	platforms: { x: number; y: number; width: number; height: number }[];
-	spikes: { x: number; y: number }[];
-	goal: { x: number; y: number };
-	pigeonStart?: { x: number; y: number };
+import { Platform } from "./Platform";
+import { Spike } from "./Spike";
+import { Collectable } from "./Collectable";
+import { Goal } from "./Goal";
+import type { GameObject } from "./GameObject";
+
+export type Level = {
+  gameObjects: GameObject[];
+  goal: Goal;
+  pigeonStart?: { x: number; y: number };
 };
 
 export const levels: Level[] = [
-	// Level 1 – basic ground
-	{
-		platforms: [{ x: -50, y: 200, width: 800, height: 50 }],
-		spikes: [],
-		goal: { x: 600, y: 100 },
-		pigeonStart: { x: NaN, y: NaN },
-	},
+  // Level 1 – basic ground
+  {
+    gameObjects: [
+      new Platform(-50, 200, 800, 50),
+    ],
+    goal: new Goal(600, 100),
+    pigeonStart: { x: NaN, y: NaN },
+  },
 
-	// Level 2 – pigeon intro
-	{
-		platforms: [{ x: -50, y: 200, width: 800, height: 50 }],
-		spikes: [],
-		goal: { x: 600, y: 100 },
-		pigeonStart: { x: 0, y: -200 },
-	},
+  // Level 2 – pigeon intro
+  {
+    gameObjects: [
+      new Platform(-50, 200, 800, 50),
+    ],
+    goal: new Goal(600, 100),
+    pigeonStart: { x: 0, y: -200 },
+  },
 
-	// Level 3 – first spikes
-	{
-		platforms: [{ x: -50, y: 200, width: 800, height: 50 }],
-		spikes: [
-			{ x: 250, y: 150 },
-			{ x: 300, y: 150 },
-		],
-		goal: { x: 600, y: 100 },
-		pigeonStart: { x: 0, y: -200 },
-	},
+  // Level 3 – first spikes
+  {
+    gameObjects: [
+      new Platform(-50, 200, 800, 50),
+      new Spike(250, 150),
+      new Spike(300, 150),
+    ],
+    goal: new Goal(600, 100),
+    pigeonStart: { x: 0, y: -200 },
+  },
 
-	// Level 4 - more spikes
-	{
-		platforms: [
-			{ x: -50, y: 200, width: 1000, height: 50 }
-		],
-		spikes: [
-			{ x: 0, y: 150 },
-			{ x: 250, y: 150 },
-			{ x: 300, y: 150 },
-			{ x: 350, y: 150 },
-			{ x: 400, y: 150 },
-			{ x: 550, y: 150 },
-			{ x: 600, y: 150 },
-			{ x: 650, y: 150 },
-			{ x: 700, y: 150 },
-		],
-		goal: { x: 900, y: 100 },
-		pigeonStart: { x: 0, y: -20 },
-	},
+  // Level 4 – more spikes
+  {
+    gameObjects: [
+      new Platform(-50, 200, 1000, 50),
+      new Spike(0, 150),
+      new Spike(250, 150),
+      new Spike(300, 150),
+      new Spike(350, 150),
+      new Spike(400, 150),
+      new Spike(550, 150),
+      new Spike(600, 150),
+      new Spike(650, 150),
+      new Spike(700, 150),
+    ],
+    goal: new Goal(900, 100),
+    pigeonStart: { x: 0, y: -200 },
+  },
 
-	// Level 5 – challenge
-	{
-		platforms: [
-			{ x: -50, y: 200, width: 1000, height: 50 },
-			{ x: 300, y: 50, width: 200, height: 20 },
-			{ x: 100, y: -100, width: 200, height: 20 },
-			{ x: 300, y: -250, width: 200, height: 20 },
-			{ x: 500, y: -250, width: 20, height: 500 },
-			{ x: 100, y: -250, width: 20, height: 200 },
-		],
-		spikes: [],
-		goal: { x: 900, y: 100 },
-		pigeonStart: { x: 0, y: -20 },
-	},
+  // Level 5 – platform challenge
+  {
+    gameObjects: [
+      new Platform(-50, 200, 1000, 50),
+      new Platform(300, 50, 200, 20),
+      new Platform(100, -100, 200, 20),
+      new Platform(300, -250, 200, 20),
+      new Platform(500, -250, 20, 500),
+      new Platform(100, -250, 20, 200),
+    ],
+    goal: new Goal(1100, 100),
+    pigeonStart: { x: 0, y: -20 },
+  },
+
+  // Level 6 – collectable test
+  {
+    gameObjects: [
+      new Platform(-50, 200, 1000, 50),
+      new Collectable(1000, 100),
+    ],
+    goal: new Goal(0, 100),
+    pigeonStart: { x: 0, y: -200 },
+  },
 ];
