@@ -3,11 +3,25 @@
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
   <style>
+    @font-face {
+      font-family: myFont;
+      src: url("/font.ttf");
+    }
+
+    * {
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+    }
+
     html,
     body {
       margin: 0;
+      touch-action: none;
     }
 
     canvas {
@@ -42,13 +56,6 @@
 
     #ui #up {
       border-radius: 50%;
-    }
-    
-    * {
-      user-select: none;
-      -webkit-user-select: none;
-      -moz-user-select: none;
-      -ms-user-select: none;
     }
   </style>
   <title>Peruan Simulator</title>

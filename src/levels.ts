@@ -3,6 +3,7 @@ import { Spike } from "./Spike";
 import { Collectable } from "./Collectable";
 import { Goal } from "./Goal";
 import type { GameObject } from "./GameObject";
+import { TextObj } from "./TextObj";
 
 export type Level = {
   gameObjects: GameObject[];
@@ -15,6 +16,7 @@ export const levels: Level[] = [
   {
     gameObjects: [
       new Platform(-50, 200, 800, 50),
+      new TextObj(100, 50, "Presiona A/D o las flechitas para moverte")
     ],
     goal: new Goal(600, 100),
     pigeonStart: { x: NaN, y: NaN },
@@ -24,6 +26,7 @@ export const levels: Level[] = [
   {
     gameObjects: [
       new Platform(-50, 200, 800, 50),
+      new TextObj(100, 50, "Llega antes que la paloma!")
     ],
     goal: new Goal(600, 100),
     pigeonStart: { x: 0, y: -200 },
@@ -35,6 +38,7 @@ export const levels: Level[] = [
       new Platform(-50, 200, 800, 50),
       new Spike(250, 150),
       new Spike(300, 150),
+      new TextObj(100, 50, "Usa W/Espacio para saltar")
     ],
     goal: new Goal(600, 100),
     pigeonStart: { x: 0, y: -200 },
@@ -67,7 +71,7 @@ export const levels: Level[] = [
       new Platform(100, -250, 20, 200),
     ],
     goal: new Goal(1100, 100),
-    pigeonStart: { x: 0, y: -20 },
+    pigeonStart: { x: 0, y: -200 },
   },
 
   // Level 6 – collectable test
@@ -75,6 +79,7 @@ export const levels: Level[] = [
     gameObjects: [
       new Platform(-50, 200, 1000, 50),
       new Collectable(1000, 100),
+      new TextObj(950, 50, "¿Esto qué es?")
     ],
     goal: new Goal(0, 100),
     pigeonStart: { x: 0, y: -200 },

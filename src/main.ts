@@ -83,15 +83,15 @@ function animate(now = performance.now()) {
   player.velocity.x = (Number(keys.right) - Number(keys.left)) * moveSpeed;
   if (keys.up && player.onGround) player.velocity.y = -jumpForce;
 
-  // Update and draw
-  player.update(gameObjects, delta);
-  player.updateAnimation(delta);
-  player.draw(ctx);
-
   gameObjects.forEach(o => o.draw(ctx));
   pigeon.update(delta);
   pigeon.draw();
   goal.draw(ctx);
+
+  // Update and draw
+  player.update(gameObjects, delta);
+  player.updateAnimation(delta);
+  player.draw(ctx);
 }
 
 animate();
