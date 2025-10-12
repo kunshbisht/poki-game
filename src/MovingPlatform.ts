@@ -15,26 +15,39 @@ export class MovingPlatform extends Platform {
   }
 
   update(player: Player, objects: any[], delta: number): void {
-    // Move platform along line from start to end
+    const prevX = this.position.x;
+    const prevY = this.position.y;
+
     const dx = this.end.x - this.start.x;
     const dy = this.end.y - this.start.y;
 
-    // Current position relative to start
     let t = ((this.position.x - this.start.x) * dx + (this.position.y - this.start.y) * dy) / (dx * dx + dy * dy);
-
-    // Move along direction
     const moveAmount = this.speed * delta / Math.sqrt(dx * dx + dy * dy);
     t += moveAmount * this.direction;
 
-    // Reverse if out of bounds and clamp
     if (t >= 1) { t = 1; this.direction = -1; }
     if (t <= 0) { t = 0; this.direction = 1; }
 
-    // Update position
     this.position.x = this.start.x + dx * t;
     this.position.y = this.start.y + dy * t;
 
-    // Call Platform's collision logic
+    // Compute how much the platform moved
+    const moveX = this.position.x - prevX;
+    const moveY = this.position.y - prevY;
+
+    // If player is standing on top, move them with it
+    const playerOnPlatform =
+      player.velocity.y >= 0 && // falling or resting
+      player.bottom <= this.position.y + 5 && // close to top
+      player.right > this.position.x &&
+      player.position.x < this.position.x + this.width &&
+      player.bottom >= this.position.y; // touching or slightly below top
+
+    if (playerOnPlatform) {
+      player.position.x += moveX;
+      player.position.y += moveY;
+    }
+
     super.update(player, objects, delta);
   }
 

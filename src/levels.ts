@@ -110,4 +110,27 @@ export const levels: Level[] = [
     goal: new Goal(600, -400),
     pigeonStart: { x: NaN, y: NaN },
   },
+
+  // Level 9 – Moving platform
+  {
+    gameObjects: [
+      new Platform(-50, 200, 250, 50),
+      new MovingPlatform(200, 200, 500, 200, 200, 50),
+      new Platform(700, 200, 300, 50),
+    ],
+    goal: new Goal(900, 100),
+    pigeonStart: { x: NaN, y: NaN },
+  },
+
+  // Level 10 – Platform hell
+  {
+    gameObjects: [
+      new Platform(-50, 200, 250, 50),
+      new MovingPlatform(200, -300, 200, 200, 200, 50),
+      new MovingPlatform(0, -300, 0, -800, 200, 50),
+      new MovingPlatform(200, -1300, 200, -800, 200, 50),
+    ],
+    goal: new Goal(200, -1600),
+    pigeonStart: { x: NaN, y: NaN },
+  },
 ];
