@@ -79,14 +79,37 @@ export const levels: Level[] = [
   {
     gameObjects: [
       new Platform(-50, 200, 1100, 50),
-      new Collectable(1000, 100),
-      new TextObj(950, 50, "¿Esto qué es?")
+      new Collectable(400, 100),
+      new TextObj(350, 50, "¿Esto qué es?")
+    ],
+    goal: new Goal(800, 100),
+    pigeonStart: { x: 0, y: -200 },
+  },
+
+  // Level 7 – collectable
+  {
+    gameObjects: [
+      new Platform(-50, 200, 1100, 50),
+      new Collectable(400, 100),
+      new Collectable(600, 100),
+    ],
+    goal: new Goal(800, 100),
+    pigeonStart: { x: 0, y: -200 },
+  },
+
+  // Level 8 – collectable
+  { /// How to reference this in the function
+    gameObjects: [
+      new Platform(-50, 200, 1100, 50),
+      new Collectable(1000, 100, function () {
+        levels[7].gameObjects.push(new TextObj(800, 0, "<--"))
+      })
     ],
     goal: new Goal(0, 100),
     pigeonStart: { x: 0, y: -200 },
   },
 
-  // Level 7 – collectable test
+  // Level 9 – collectable test
   {
     gameObjects: [
       new Platform(-50, 200, 1100, 50),
@@ -100,7 +123,7 @@ export const levels: Level[] = [
     pigeonStart: { x: 0, y: -200 },
   },
 
-  // Level 8 – Moving platform
+  // Level 10 – Moving platform
   {
     gameObjects: [
       new Platform(-50, 200, 250, 50),
@@ -111,7 +134,7 @@ export const levels: Level[] = [
     pigeonStart: { x: NaN, y: NaN },
   },
 
-  // Level 9 – Moving platform
+  // Level 11 – Moving platform
   {
     gameObjects: [
       new Platform(-50, 200, 250, 50),
@@ -122,7 +145,7 @@ export const levels: Level[] = [
     pigeonStart: { x: NaN, y: NaN },
   },
 
-  // Level 10 – Platform hell
+  // Level 12 – Platform hell
   {
     gameObjects: [
       new Platform(-50, 200, 250, 50),

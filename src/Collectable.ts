@@ -7,10 +7,12 @@ export class Collectable implements GameObject {
 	height = 50;
 	image = new Image();
 	disabled = false;
+	onCollect = () => {}
 
-	constructor(x: number, y: number) {
+	constructor(x: number, y: number, onCollect = () => {}) {
 		this.position = { x, y };
 		this.image.src = "/collectable.png";
+		this.onCollect = onCollect;
 	}
 
 	get left() { return this.position.x; }
@@ -29,6 +31,7 @@ export class Collectable implements GameObject {
 
 		if (collide) {
 			new Audio("/sounds/coin.mp3").play();
+			this.onCollect()
 			this.disabled = true;
 			player.collectablesCount++;
 			if (player.collectablesCount === objects.filter(obj => obj instanceof Collectable).length) {

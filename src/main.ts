@@ -1,9 +1,11 @@
+import { Collectable } from "./Collectable";
 import { listenEvents } from "./eventListeners";
 import type { GameObject } from "./GameObject";
 import { Goal } from "./Goal";
 import { levels } from "./levels";
 import { Pigeon } from "./Pigeon";
 import { Player } from "./Player";
+import { TextObj } from "./TextObj";
 
 export const canvas = document.getElementById("canvas") as HTMLCanvasElement;
 if (!canvas) throw new Error("Canvas not found!");
@@ -18,6 +20,10 @@ ctx.imageSmoothingEnabled = false;
 const goal = new Goal(1100, 100);
 export const player = new Player(goal);
 export const keys = { left: false, right: false, up: false };
+
+levels[7].gameObjects.find(obj => obj instanceof Collectable)!.onCollect = function () {
+  gameObjects.push(new TextObj(800, 100, "<--"));
+};
 
 let currentLevel = 0;
 let isWin = false;
