@@ -4,6 +4,7 @@ import { Collectable } from "./Collectable";
 import { Goal } from "./Goal";
 import type { GameObject } from "./GameObject";
 import { TextObj } from "./TextObj";
+import { MovingPlatform } from "./MovingPlatform";
 
 export type Level = {
   gameObjects: GameObject[];
@@ -74,7 +75,7 @@ export const levels: Level[] = [
     pigeonStart: { x: 0, y: -200 },
   },
 
-  // Level 6 – collectable test
+  // Level 6 – collectable
   {
     gameObjects: [
       new Platform(-50, 200, 1100, 50),
@@ -97,5 +98,16 @@ export const levels: Level[] = [
     ],
     goal: new Goal(0, 100),
     pigeonStart: { x: 0, y: -200 },
+  },
+
+  // Level 8 – Moving platform
+  {
+    gameObjects: [
+      new Platform(-50, 200, 250, 50),
+      new MovingPlatform(200, -300, 200, 200, 200, 50),
+      new Platform(400, -300, 300, 50),
+    ],
+    goal: new Goal(600, -400),
+    pigeonStart: { x: NaN, y: NaN },
   },
 ];
