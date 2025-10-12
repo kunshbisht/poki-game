@@ -16,30 +16,24 @@ export const ctx = canvas.getContext("2d")!;
 ctx.imageSmoothingEnabled = false;
 
 const goal = new Goal(1100, 100);
-
 export const player = new Player(goal);
 export const keys = { left: false, right: false, up: false };
 
 let currentLevel = 0;
-
 let isWin = false;
+
 export const win = () => {
   isWin = true;
   if (levels.length == ++currentLevel) currentLevel = 0;
-  loadLevel(currentLevel)
+  loadLevel(currentLevel);
 };
 
 export const gameObjects: GameObject[] = [];
 
-export const camera = {
-  position: {
-    x: 0,
-    y: 0
-  }
-}
+export const camera = { position: { x: 0, y: 0 } };
 
 export function reset() {
-  loadLevel(currentLevel)
+  loadLevel(currentLevel);
 }
 
 const pigeon = new Pigeon(goal);
@@ -48,7 +42,7 @@ function loadLevel(index: number) {
   const lvl = levels[index];
 
   gameObjects.splice(0, gameObjects.length, ...lvl.gameObjects);
-  gameObjects.forEach(gObj => gObj.disabled = false);
+  gameObjects.forEach(gObj => (gObj.disabled = false));
 
   player.position = { x: 0, y: 0 };
   player.velocity = { x: 0, y: 0 };
@@ -68,38 +62,37 @@ let lastTime = performance.now();
 
 function animate(now = performance.now()) {
   requestAnimationFrame(animate);
-
-  const delta = (now - lastTime) / 1000; // seconds since last frame
+  const delta = (now - lastTime) / 1000; // seconds
   lastTime = now;
 
-  // Clear the canvas
-  ctx.setTransform(1, 0, 0, 1, 0, 0); // reset any previous translation
-  ctx.fillStyle = isWin ? 'lightgreen' : 'white';
+  // Clear
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.fillStyle = isWin ? "lightgreen" : "white";
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-  // Update camera to follow player
+  // Camera
   camera.position.x = -player.position.x + w / 2 - player.width / 2;
   camera.position.y = -player.position.y + h / 2 - player.height / 2 + 100;
-
-  // Apply camera transform
   ctx.setTransform(1, 0, 0, 1, camera.position.x, camera.position.y);
 
-  // Update player
-  player.velocity.x = (Number(keys.right) - Number(keys.left)) * 10;
-  player.velocity.y += keys.up && player.onGround ? -20 : 0;
-  player.update(gameObjects);
+  // --- Frame-rate–independent movement ---
+  const moveSpeed = 500; // px/sec
+  const jumpForce = Math.sqrt(2*2000*170); // px/sec
+
+  // Horizontal
+  player.velocity.x = (Number(keys.right) - Number(keys.left)) * moveSpeed;
+  if (keys.up && player.onGround) player.velocity.y = -jumpForce;
+
+  // Update and draw
+  player.update(gameObjects, delta);
   player.updateAnimation(delta);
   player.draw(ctx);
 
-  // Draw platforms
-  gameObjects.forEach(p => { p.draw(ctx) });
-
+  gameObjects.forEach(o => o.draw(ctx));
   pigeon.update(delta);
   pigeon.draw();
-
   goal.draw(ctx);
 }
 
 animate();
-
 listenEvents();

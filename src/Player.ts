@@ -28,25 +28,31 @@ export class Player {
   get right() { return this.position.x + this.width; }
   set right(v: number) { this.position.x = v - this.width; }
 
-  update(objects: GameObject[]) {
-    this.velocity.y += 1;
-    this.position.x += this.velocity.x;
-    this.position.y += this.velocity.y;
+  update(objects: GameObject[], delta: number) {
+    const gravity = 2000; // px/s²
+    this.velocity.y += gravity * delta;
+
+    // Apply velocity
+    this.position.x += this.velocity.x * delta;
+    this.position.y += this.velocity.y * delta;
     this.onGround = false;
 
-    // Let other objects handle their own interactions
-    for (const obj of objects) {
-      obj.update?.(this, objects);
-    }
+    // Collisions / object updates
+    for (const obj of objects) obj.update?.(this, objects, delta);
 
-    if (!objects.filter(obj => obj instanceof Collectable).length) this.goal.disabled = false;
+    // Enable goal when all collectables taken
+    if (!objects.filter(obj => obj instanceof Collectable).length)
+      this.goal.disabled = false;
 
+    // Respawn
     if (this.bottom >= 500) reset();
+
+    // Win condition
     if (
-      this.right >= this.goal.x && 
-      this.bottom >= this.goal.y && 
-      this.position.x <= this.goal.right && 
-      this.position.y <= this.goal.bottom && 
+      this.right >= this.goal.x &&
+      this.bottom >= this.goal.y &&
+      this.position.x <= this.goal.right &&
+      this.position.y <= this.goal.bottom &&
       !this.goal.disabled
     ) win();
   }
@@ -57,7 +63,6 @@ export class Player {
     const WALK2 = 2;
 
     if (this.velocity.x) {
-      // loop walking frames
       this.frameTimer += delta;
       if (this.frameTimer > 0.1 || this.currentFrame === IDLE) {
         this.currentFrame = this.currentFrame === WALK2 ? WALK1 : WALK2;
@@ -79,7 +84,7 @@ export class Player {
 
     ctx.save();
     ctx.translate(this.position.x + this.width / 2, this.position.y + this.height / 2);
-    this.scaleX = this.velocity.x < 0 ? -1 : this.velocity.x > 0 ? 1 : this.scaleX
+    this.scaleX = this.velocity.x < 0 ? -1 : this.velocity.x > 0 ? 1 : this.scaleX;
     ctx.scale(this.scaleX, 1);
 
     ctx.drawImage(

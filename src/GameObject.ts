@@ -5,6 +5,6 @@ export interface GameObject {
   width: number;
   height: number;
   disabled?: boolean;
-  update?(player: Player, objects: GameObject[]): void;
+  update?(player: Player, objects: GameObject[], delta: number): void;
   draw(ctx: CanvasRenderingContext2D): void;
 }

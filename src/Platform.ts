@@ -17,11 +17,11 @@ export class Platform implements GameObject {
   get left() { return this.position.x; }
   get right() { return this.position.x + this.width; }
 
-  update(player: Player) {
+  update(player: Player, _objects: GameObject[], delta: number): void {
     const vx = player.velocity.x;
     const vy = player.velocity.y;
-    const nextX = player.position.x + vx;
-    const nextY = player.position.y + vy;
+    const nextX = player.position.x + vx * delta;
+    const nextY = player.position.y + vy * delta;
 
     if (
       nextX < this.right &&

@@ -3,7 +3,7 @@ import { ctx, reset } from "./main";
 
 export class Pigeon {
   position: { x: number; y: number };
-  speed = 5;
+  speed = 200;
   goal: Goal;
   image: HTMLImageElement;
   size = 100;
@@ -30,15 +30,15 @@ export class Pigeon {
     // move pigeon
     if (this.goal.disabled) {
       this.scaleX = 1;
-      this.position.x += this.speed;
+      this.position.x += this.speed * delta;
     } else if (this.position.x <= this.goal.right && this.right >= this.goal.x) {
       reset();
     } else if (this.position.x <= this.goal.x || !this.position.x) {
       this.scaleX = 1;
-      this.position.x += this.speed;
+      this.position.x += this.speed * delta;
     } else if (this.right >= this.goal.right) {
       this.scaleX = -1;
-      this.position.x -= this.speed;
+      this.position.x -= this.speed * delta;
     } else {
       reset();
     }
