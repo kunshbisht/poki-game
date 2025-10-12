@@ -28,9 +28,9 @@ export class Collectable implements GameObject {
 			player.position.y + player.height > this.top;
 
 		if (collide) {
+			new Audio("/sounds/coin.mp3").play();
 			this.disabled = true;
 			player.collectablesCount++;
-			console.log(player.collectablesCount, objects.filter(obj => obj instanceof Collectable).length)
 			if (player.collectablesCount === objects.filter(obj => obj instanceof Collectable).length) {
 				player.goal.disabled = false;
 			}

@@ -23,6 +23,7 @@ let currentLevel = 0;
 let isWin = false;
 
 export const win = () => {
+  new Audio("/sounds/win.mp3").play();
   isWin = true;
   if (levels.length == ++currentLevel) currentLevel = 0;
   loadLevel(currentLevel);
@@ -33,6 +34,7 @@ export const gameObjects: GameObject[] = [];
 export const camera = { position: { x: 0, y: 0 } };
 
 export function reset() {
+  new Audio("/sounds/fail.mp3").play();
   loadLevel(currentLevel);
 }
 
@@ -77,11 +79,14 @@ function animate(now = performance.now()) {
 
   // --- Frame-rate–independent movement ---
   const moveSpeed = 500; // px/sec
-  const jumpForce = Math.sqrt(2*2000*170); // px/sec
+  const jumpForce = Math.sqrt(2 * 2000 * 170); // px/sec
 
   // Horizontal
   player.velocity.x = (Number(keys.right) - Number(keys.left)) * moveSpeed;
-  if (keys.up && player.onGround) player.velocity.y = -jumpForce;
+  if (keys.up && player.onGround) {
+    new Audio("/sounds/jump.mp3").play();
+    player.velocity.y = -jumpForce;
+  }
 
   gameObjects.forEach(o => o.draw(ctx));
   pigeon.update(delta);
