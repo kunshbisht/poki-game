@@ -77,9 +77,23 @@ export const levels: Level[] = [
   // Level 6 – collectable test
   {
     gameObjects: [
-      new Platform(-50, 200, 1000, 50),
+      new Platform(-50, 200, 1100, 50),
       new Collectable(1000, 100),
       new TextObj(950, 50, "¿Esto qué es?")
+    ],
+    goal: new Goal(0, 100),
+    pigeonStart: { x: 0, y: -200 },
+  },
+
+  // Level 7 – collectable test
+  {
+    gameObjects: [
+      new Platform(-50, 200, 1100, 50),
+      ...(Array.from({ length: 9 }, (_, i) =>
+        Array.from({ length: 2 }, (_, j) =>
+          new Collectable(i * 100 + 100, j * 100)
+        ),
+      ).flat()),
     ],
     goal: new Goal(0, 100),
     pigeonStart: { x: 0, y: -200 },
